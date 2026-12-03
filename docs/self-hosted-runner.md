@@ -76,6 +76,10 @@ repository owner triggered reach this runner:
 maintainer's Mac with the local `gh` / `agy` credentials. Today the owner is the only
 collaborator; the check keeps the runner owner-only if collaborators are added later.
 
+Prefer `push` to `main` over `pull_request: closed` for "after merge" jobs: for every
+`pull_request` event, `closed` included, GitHub runs the workflow file from the PR, while a
+`push` to `main` always runs the file from `main` (`archive-records.yml` does this).
+
 **The guard is hygiene, not the security boundary.** For `pull_request` events GitHub
 runs the workflow files from the PR's merge commit, so a fork PR can delete the `if:` or
 add its own job with `runs-on: [self-hosted, ...]`. GitHub advises against self-hosted
