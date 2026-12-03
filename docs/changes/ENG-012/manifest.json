@@ -1,0 +1,69 @@
+{
+  "task_id": "ENG-012",
+  "pr": {
+    "number": 60,
+    "title": "ci: archive task process records after a PR merges (ENG-012)",
+    "url": "https://github.com/Miss-you/codetok/pull/60",
+    "merge_commit": "b300077c0dfbc03a89a8a75f447aedf5692f9fd6",
+    "merged_at": "2026-12-03T04:53:59Z"
+  },
+  "records_comment": {
+    "id": 7039327493,
+    "author": "Miss-you"
+  },
+  "listed_paths": [
+    "workspace/ENG-012/",
+    "docs/plans/2026-06-13-engineering-roadmap.md"
+  ],
+  "files": [
+    {
+      "path": "docs/plans/2026-06-13-engineering-roadmap.md",
+      "source": "repo",
+      "sha256": "8c7cc948f8af493640a3bf90e175f41b23b34a1b47067ee9d1714872d60055d5",
+      "bytes": 30819
+    },
+    {
+      "path": "workspace/ENG-012/final_impl.md",
+      "source": "repo",
+      "sha256": "fa8fb4aac5282397acde292c4e7ce42298f35deff28637de755037705a8a9252",
+      "bytes": 5257
+    },
+    {
+      "path": "workspace/ENG-012/final_impl_v1.md",
+      "source": "repo",
+      "sha256": "0313d5dcace32397bfa03c184fd3262ab514d51088bed5168ef3829b33686abe",
+      "bytes": 2033
+    },
+    {
+      "path": "workspace/ENG-012/new_impl.md",
+      "source": "repo",
+      "sha256": "33a617eb5b11c462a574972e932c2a3ed40eb172894d33e5d5a1bf80ccb50c4c",
+      "bytes": 1417
+    },
+    {
+      "path": "workspace/ENG-012/original_impl.md",
+      "source": "repo",
+      "sha256": "9934b1050925897d84bde8287f390f8176dd813d1a76fa74fa5d9fd2227be98d",
+      "bytes": 1313
+    },
+    {
+      "path": "workspace/ENG-012/test_strategy.md",
+      "source": "repo",
+      "sha256": "2c6abcbd1963d3bf06c4b723bd4fd847f808b7d1e4c0c92a1d18af05610813b4",
+      "bytes": 2513
+    },
+    {
+      "path": "workspace/ENG-012/todo.md",
+      "source": "repo",
+      "sha256": "1cb4b3ff9174f967c53f13675b6438038c859de0fc1b4aea21f4450abfd8b7d4",
+      "bytes": 964
+    },
+    {
+      "path": "workspace/ENG-012/verification.md",
+      "source": "repo",
+      "sha256": "e994cf0dfae0d747ffb2736bb30f6c0a3d52c1f7e856317c0fe6a49cb1351fbd",
+      "bytes": 892
+    }
+  ],
+  "input_digest": "bca672b874e965732bdb2cddfe5f100dc9fa5afab78b1dd6b0cb145722e0e589"
+}

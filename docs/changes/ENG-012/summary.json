@@ -1,0 +1,112 @@
+{
+  "task_id": "ENG-012",
+  "pr": 60,
+  "what_changed": [
+    "Added scripts/post-records-comment.sh and updated AGENTS.md and the delivery and PR review skills so task PRs hand off process records via a single in-place marker comment.",
+    "Added .github/workflows/archive-records.yml and scripts/archive-records.sh to run post-merge on the self-hosted runner for the repository owner on push to main or workflow_dispatch.",
+    "Implemented the scripts/archive-records/ Go package to parse trusted marker comments, copy allowlisted files verbatim from the merge commit, enforce input-digest idempotency, validate the AI summary JSON schema, and atomically write docs/changes/\u003ctask-id\u003e/.",
+    "Added unit, workflow-guard, and end-to-end script tests in scripts/archive-records/ plus documentation in docs/changes/AGENTS.md, docs/changes/CLAUDE.md, docs/self-hosted-runner.md, and docs/plans/2026-06-13-engineering-roadmap.md."
+  ],
+  "decisions": [
+    {
+      "decision": "Hand off records via an in-place PR comment and archive in a separate post-merge workflow.",
+      "rationale": "Updating a PR comment never changes the PR head, so archiving does not trigger extra AI review rounds."
+    },
+    {
+      "decision": "Store archives in docs/changes/\u003ctask-id\u003e/ rather than openspec/changes/archive/.",
+      "rationale": "Most tasks have no OpenSpec change, openspec/changes/archive/ is owned by tooling that moves files instead of copying them, and docs/changes/ keeps the layout consistent with the reference design."
+    },
+    {
+      "decision": "Trigger the workflow on push to main and workflow_dispatch restricted to the repository owner instead of pull_request: closed.",
+      "rationale": "GitHub runs pull_request workflows from the PR itself, which could allow a fork PR to modify the workflow on the self-hosted runner, whereas push to main always executes the workflow file from main."
+    },
+    {
+      "decision": "Accept marker comments only on a standalone line from OWNER, MEMBER, or COLLABORATOR authors, and skip fork PRs.",
+      "rationale": "On a public repository anyone can comment, and inline marker quotes in reviews must not break parsing or archive untrusted content."
+    },
+    {
+      "decision": "Read allowlisted paths (workspace/, openspec/changes/, docs/plans/) from git objects at the merge commit and reject symlinks or submodules.",
+      "rationale": "Reading from the merge commit keeps the archive faithful to committed state while preventing arbitrary repository paths or external links from being archived."
+    },
+    {
+      "decision": "Gate writes on input_digest idempotency, schema validation in a temporary worktree, and [skip ci] commit messages.",
+      "rationale": "Matching digests skip redundant AI calls, invalid AI output fails before modifying the repository, and [skip ci] plus non-merge push skipping prevents workflow loops."
+    },
+    {
+      "decision": "Skip creating an OpenSpec change (Change=-).",
+      "rationale": "The change only adds CI and developer workflow tooling without modifying codetok CLI, provider, or stats behavior."
+    }
+  ],
+  "follow_ups": [
+    {
+      "item": "Run the archive workflow end-to-end on the self-hosted runner upon merging PR #60 and verify docs/changes/ENG-012/ matches the comment and CI skips the archive commit.",
+      "status": "unverified"
+    },
+    {
+      "item": "Run shellcheck on the new shell scripts, which was skipped locally because shellcheck was not installed.",
+      "status": "unverified"
+    },
+    {
+      "item": "Verify on the runner that the [skip ci] archive commit does not trigger another archive workflow or CI run.",
+      "status": "todo"
+    },
+    {
+      "item": "Merge a PR without a records comment and confirm the archive workflow finishes green without committing.",
+      "status": "todo"
+    },
+    {
+      "item": "Re-run the archive workflow on an already-archived PR and confirm it logs that the archive is up to date without committing.",
+      "status": "todo"
+    },
+    {
+      "item": "Optionally run a manual dispatch with ARCHIVE_MODEL=bogus on the runner to verify invalid agy output handling in live conditions.",
+      "status": "todo"
+    },
+    {
+      "item": "Switch from direct pushes to main to an auto-merged PR excluded from AI review if branch protection is enabled on main later.",
+      "status": "todo"
+    },
+    {
+      "item": "Address deferred minor AI review notes if needed: non-main ARCHIVE_BRANCH support, rebase-merge diff context, and summary file coverage checks.",
+      "status": "todo"
+    },
+    {
+      "item": "Maintainer to merge PR #60 to enable the workflow on main and close issue #57 once the post-merge runner check passes.",
+      "status": "handoff"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/plans/2026-06-13-engineering-roadmap.md",
+      "role": "task board and ENG-012 row"
+    },
+    {
+      "path": "workspace/ENG-012/original_impl.md",
+      "role": "baseline implementation notes"
+    },
+    {
+      "path": "workspace/ENG-012/new_impl.md",
+      "role": "initial implementation proposal"
+    },
+    {
+      "path": "workspace/ENG-012/final_impl_v1.md",
+      "role": "superseded v1 design"
+    },
+    {
+      "path": "workspace/ENG-012/final_impl.md",
+      "role": "final design and review fixes"
+    },
+    {
+      "path": "workspace/ENG-012/test_strategy.md",
+      "role": "test strategy"
+    },
+    {
+      "path": "workspace/ENG-012/verification.md",
+      "role": "verification results"
+    },
+    {
+      "path": "workspace/ENG-012/todo.md",
+      "role": "open follow-up checklist"
+    }
+  ]
+}
